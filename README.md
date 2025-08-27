@@ -1,70 +1,130 @@
-# Getting Started with Create React App
+# Ứng dụng Quản lý Sản phẩm - ReactJS + Express
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Ứng dụng quản lý sản phẩm được xây dựng bằng ReactJS (Frontend) và Express.js (Backend) với đầy đủ các chức năng CRUD (Create, Read, Update, Delete).
 
-## Available Scripts
+## Tính năng
 
-In the project directory, you can run:
+### Màn hình 1: Xem danh sách sản phẩm
+- Hiển thị bảng danh sách sản phẩm với các cột: Số thứ tự, Tên sản phẩm, Mô tả, Giá
+- Tên sản phẩm là link có thể click để xem chi tiết
+- Nút "Thêm mới" để tạo sản phẩm mới
+- Nút "Sửa" và "Xoá" cho mỗi sản phẩm
+- Popup xác nhận khi xóa sản phẩm
 
-### `npm start`
+### Màn hình 2: Xem chi tiết sản phẩm
+- Hiển thị đầy đủ thông tin sản phẩm: Tên, Giá, Mô tả
+- Nút "Trở lại" để quay về danh sách
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Màn hình 3: Thêm sản phẩm
+- Form nhập thông tin sản phẩm mới
+- Validation đầy đủ các trường
+- Nút "Thêm" để lưu sản phẩm
+- Nút "Trở lại" để quay về danh sách
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Màn hình 4: Cập nhật sản phẩm
+- Form hiển thị thông tin sản phẩm hiện tại
+- Cho phép chỉnh sửa tất cả các trường
+- Nút "Sửa" để cập nhật
+- Nút "Trở lại" để quay về danh sách
 
-### `npm test`
+### Màn hình 5: Xóa sản phẩm
+- Popup xác nhận xóa sản phẩm
+- Nút "Cancel" để hủy
+- Nút "OK" để xác nhận xóa
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Cài đặt và Chạy
 
-### `npm run build`
+### Yêu cầu hệ thống
+- Node.js (version 14 trở lên)
+- npm hoặc yarn
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Bước 1: Cài đặt dependencies
+```bash
+npm install
+npm install express cors concurrently
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Bước 2: Chạy ứng dụng
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+#### Cách 1: Chạy cả frontend và backend cùng lúc
+```bash
+npm run dev
+```
 
-### `npm run eject`
+#### Cách 2: Chạy riêng lẻ
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+**Chạy backend server:**
+```bash
+npm run backend
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+**Chạy frontend (trong terminal khác):**
+```bash
+npm start
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Bước 3: Truy cập ứng dụng
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:3001
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Cấu trúc dự án
 
-## Learn More
+```
+├── src/
+│   ├── components/
+│   │   ├── ProductList.js          # Màn hình danh sách sản phẩm
+│   │   ├── ProductList.css
+│   │   ├── ProductDetail.js        # Màn hình chi tiết sản phẩm
+│   │   ├── ProductDetail.css
+│   │   ├── AddProduct.js           # Màn hình thêm sản phẩm
+│   │   ├── AddProduct.css
+│   │   ├── EditProduct.js          # Màn hình sửa sản phẩm
+│   │   └── EditProduct.css
+│   ├── App.js                      # Component chính với routing
+│   ├── App.css                     # CSS tổng thể
+│   └── index.js                    # Entry point
+├── backend.js                      # Backend Express server
+├── package.json                    # Dependencies và scripts
+└── README.md                       # Hướng dẫn sử dụng
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## API Endpoints
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- `GET /products` - Lấy danh sách tất cả sản phẩm
+- `GET /products/:id` - Lấy thông tin một sản phẩm
+- `POST /products` - Tạo sản phẩm mới
+- `PUT /products/:id` - Cập nhật sản phẩm
+- `DELETE /products/:id` - Xóa sản phẩm
 
-### Code Splitting
+## Công nghệ sử dụng
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- **Frontend:** ReactJS, React Router DOM
+- **Backend:** Express.js, Node.js
+- **Styling:** CSS3 với responsive design
+- **Data Storage:** In-memory array (có thể dễ dàng thay thế bằng database)
 
-### Analyzing the Bundle Size
+## Tính năng bổ sung
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- **Responsive Design:** Ứng dụng hoạt động tốt trên desktop và mobile
+- **Error Handling:** Xử lý lỗi khi API không khả dụng
+- **Loading States:** Hiển thị trạng thái loading khi tải dữ liệu
+- **Form Validation:** Validation đầy đủ cho các form
+- **Modern UI:** Giao diện đẹp với gradient background và card design
+- **RESTful API:** Giao tiếp với backend qua RESTful API
 
-### Making a Progressive Web App
+## Mở rộng
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Ứng dụng có thể dễ dàng mở rộng với:
+- Authentication và Authorization
+- Database integration (MySQL, MongoDB, etc.)
+- Image upload cho sản phẩm
+- Search và filter sản phẩm
+- Pagination cho danh sách sản phẩm
+- Export/Import dữ liệu
 
-### Advanced Configuration
+## Lưu ý
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Backend server chạy trên port 3001
+- Frontend React app chạy trên port 3000
+- Dữ liệu được lưu trong memory, sẽ mất khi restart server
+- Có thể thay thế bằng database để lưu trữ dữ liệu vĩnh viễn
